@@ -64,7 +64,9 @@ const heroCommands = [
   {code:'/plan', id:'plan-mode'},
   {code:'/code-review', id:'independent-review'},
   {code:'/rewind', id:'checkpoint-rewind'},
-  {code:'/context', id:'context-window'}
+  {code:'/context', id:'context-window'},
+  {code:'/simplify', id:'simplify-security'},
+  {code:'/ship', id:'ship-pr'}
 ];
 let commandIndex = 0;
 
@@ -111,13 +113,14 @@ function artwork(lesson) {
     'git-worktree':'worktree','project-skill':'SKILL.md','permission-rules':'/permissions','diff-pipeline':'claude -p',
     'checkpoint-rewind':'/rewind','post-edit-locale-hook':'PostToolUse','structured-release-notes':'--json-schema',
     'connect-tools':'claude mcp add','enforce-rules':'exit 2','debug-config':'/doctor','batch-migration':'/batch',
-    'unattended-runs':'/loop 15m'};
+    'unattended-runs':'/loop 15m','command-map':'/help','terminal-setup':'/statusline','parallel-commands':'/subtask',
+    'simplify-security':'/simplify','insights-retro':'/insights','plugin-marketplace':'/plugin'};
   const label = esc(options[lesson.id] || categories[lesson.category].name);
   if (lesson.category === 'basics') return `<div class="thumb-terminal"><div class="window-bar"><b></b><b></b><b></b></div><strong>${label}</strong><i class="code-line"></i><i class="code-line"></i></div>`;
   if (lesson.category === 'workflows') {
     const middle = { 'plan-mode':'list','red-green-tdd':'check','small-changes':'branch','browser-verification':'search',
       'interview-spec':'list','verify-loop':'check','commit-split':'branch','characterization-tests':'check',
-      'ci-first-failure':'search','ef-query-baseline':'levels' }[lesson.id] || 'list';
+      'ci-first-failure':'search','ef-query-baseline':'levels','run-verify':'check','ship-pr':'branch' }[lesson.id] || 'list';
     return `<div class="thumb-flow"><i class="flow-track"></i><b class="flow-node a">${icon('file')}</b><b class="flow-node b">${icon(middle)}</b><b class="flow-node c">${icon('code')}</b></div>`;
   }
   if (lesson.category === 'context') return `<div class="thumb-stack"><i class="stack-sheet sheet-back"></i><i class="stack-sheet sheet-mid"></i><span class="stack-sheet sheet-front"><strong>${label}</strong><i class="code-line"></i><i class="code-line"></i></span></div>`;
@@ -173,9 +176,11 @@ function showLesson(lesson) {
 }
 const sourceGroups = [
   ['Anthropic', 'Tài liệu chính thức về cú pháp, cấu hình và hành vi của Claude Code.', 'code.claude.com'],
-  ['Anthropic Blog', 'Bài viết của Anthropic về cách chọn giữa CLAUDE.md, skill, hook và subagent.', 'claude.com'],
+  ['Anthropic Blog', 'Bài viết của Anthropic về cách chọn giữa CLAUDE.md, skill, hook, subagent và về review bảo mật tự động.', 'claude.com'],
+  ['Anthropic trên GitHub', 'README của plugin và command chính thức: cách cài language server, cách tùy biến /security-review.', 'github.com'],
   ['Addy Osmani', 'Kinh nghiệm chia nhỏ feature khi làm việc cùng coding agent.', 'addyosmani.com'],
   ['Simon Willison', 'Kinh nghiệm làm việc với coding agent: test trước, kiểm thử thủ công, dùng Git và những điều nên tránh.', 'simonwillison.net'],
+  ['SSW Rules', 'Quy tắc thực hành của SSW: định kỳ dùng /insights để rà lại cách làm việc với coding agent.', 'www.ssw.com.au'],
   ['Michael Feathers', 'Cách dùng characterization test để ghi lại hành vi của legacy code.', 'michaelfeathers.silvrback.com'],
   ['Microsoft', 'Tài liệu về .NET, Azure Pipelines, Azure DevOps CLI và cách đo truy vấn EF Core.', 'learn.microsoft.com'],
   ['Git', 'Tài liệu về index, stage từng phần và cách chọn phạm vi diff cho code review.', 'git-scm.com']

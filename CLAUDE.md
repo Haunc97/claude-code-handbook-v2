@@ -39,7 +39,7 @@ Thứ tự script trong `index.html` là quan trọng: `assets/scrollcraft.js` �
 - `artwork()`: map `options` đặt nhãn ảnh minh họa trên thẻ theo id bài (nếu không có thì hiện tên chủ đề), và map `middle` chọn icon cho thẻ thuộc nhóm workflows.
 - `heroCommands` (dải lệnh ở phần hero) và nút `start-reading` (`#bai/claude-md`) trỏ tới id bài học.
 - `sourceGroups`: hộp thoại nguồn tham khảo chỉ liệt kê URL có hostname trùng chính xác với một trong các host ở đây. Nguồn thuộc domain mới vẫn hiện trong bài học nhưng sẽ không có trong hộp thoại cho tới khi bạn thêm nhóm tương ứng.
-- Con số `37 bài` trong `index.html` chỉ là placeholder, sẽ bị `renderShelf()` ghi đè.
+- Con số `45 bài` trong `index.html` chỉ là placeholder, sẽ bị `renderShelf()` ghi đè.
 
 **Style và runtime đóng gói sẵn:**
 - `style.css` viết theo kiểu mỗi rule nằm gọn trên một dòng. Design token đặt trên `:root` (`--paper`, `--ink`, `--muted`, `--line`, `--rust`, các font stack). Breakpoint responsive ở 980, 750 và 590px, và một khối `prefers-reduced-motion` tắt chuyển động.

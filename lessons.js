@@ -295,6 +295,86 @@ window.HANDBOOK_LESSONS = [
     ]
   },
   {
+    id: "command-map",
+    category: "basics",
+    level: "Cơ bản",
+    title: "Bản đồ lệnh và skill theo từng việc",
+    summary: "Biết lệnh nào dùng ở giai đoạn nào, lệnh nào là skill do Claude thực hiện, và những lệnh có thể bỏ qua.",
+    intro: "Gõ / trong ô nhập là thấy danh sách lệnh, gõ thêm vài chữ để lọc. Danh sách này có hai loại. Built-in command như /clear, /context hay /rewind chạy logic được viết sẵn trong CLI. Bundled skill như /code-review, /simplify hay /batch là một bộ chỉ dẫn chi tiết giao cho Claude: Claude tự dùng tool để làm, tốn usage như một lượt bình thường, nhận tham số viết sau tên lệnh và có thể tự gọi khi thấy phù hợp. Bài này chỉ giữ những lệnh đáng dùng trong công việc hằng ngày, nhóm theo việc bạn đang làm.",
+    benefit: "Claude Code có hơn một trăm lệnh, nhưng phần lớn người dùng chỉ quen năm, sáu cái và tự gõ prompt dài cho những việc đã có lệnh làm tốt hơn. Chẳng hạn nhờ Claude review ngay trong hội thoại vừa viết ra code, trong khi /code-review chạy trong một context riêng, không bị lập luận cũ dẫn dắt. Biết lệnh nào gắn với giai đoạn nào giúp bạn với đúng công cụ đúng lúc, và yên tâm bỏ qua phần còn lại.",
+    when: [
+      "Mới dùng Claude Code và muốn biết nên học lệnh nào trước, theo thứ tự công việc thay vì theo bảng chữ cái.",
+      "Đang tự gõ prompt cho một việc lặp lại như review diff, dọn code hay mở PR: kiểm tra xem đã có lệnh làm sẵn chưa.",
+      "Đọc blog cũ thấy nhắc /pr-comments, /vim hay /ultraplan mà gõ không ra: các lệnh này đã bị gỡ, phần kinh nghiệm bên dưới nói dùng gì thay.",
+      "Không cần học thuộc cả danh sách. Lệnh dùng một lần như /install-github-app, /setup-bedrock hay /login cứ tra khi cần; các lệnh như /radio, /stickers, /passes không liên quan tới công việc."
+    ],
+    steps: [
+      "Gõ / rồi vài chữ để lọc. Menu khớp cả alias và bỏ qua dấu gạch: gõ /new sẽ chọn /clear, gõ /adddir sẽ chọn /add-dir. Enter chạy lệnh đang được tô sáng. Gõ sai chính tả thì không dòng nào được tô và Enter sẽ báo Unknown command.",
+      "Lệnh chỉ được nhận khi đứng đầu tin nhắn, phần chữ phía sau là tham số. Với skill, viết tham số như một prompt ngắn: /code-review high 1234, /loop 10m kiểm tra pipeline của branch này.",
+      "Gửi lệnh khi Claude đang làm cũng được: lệnh được xếp hàng và chạy sau lượt hiện tại. Riêng các lệnh xem trạng thái như /status, /tasks, /usage chạy ngay mà không cắt ngang.",
+      "Dùng hai bảng tra bên dưới theo giai đoạn công việc. Muốn đọc kỹ một lệnh, gõ tên lệnh vào ô tìm nhanh Ctrl K của sổ tay để mở bài giải thích nó.",
+      "Không chắc một lệnh còn tồn tại hay đã đổi tên, gõ /help hoặc /release-notes trên chính bản đang dùng thay vì tin blog. Danh sách thay đổi nhanh và phụ thuộc vào gói, nền tảng."
+    ],
+    examples: [
+      { label: "Bảng tra · từ lúc mở repo tới lúc ship", code: "# Bắt đầu với repo\n/init               tạo CLAUDE.md nháp\n/memory             sửa CLAUDE.md, xem auto memory\n/mcp                kết nối, đăng nhập MCP server\n/permissions        allow, ask, deny rule\n\n# Trong lúc làm\n/plan <việc>        lập kế hoạch trước khi sửa\n/effort, /model     đổi mức suy nghĩ, đổi model\n/btw <câu hỏi>      hỏi phụ, không vào lịch sử\n/context, /compact  xem và giải phóng context\n/add-dir <path>     đọc thêm repo khác (FE, BE tách repo)\n\n# Kiểm chứng\n/verify, /run       dựng app thật để xem thay đổi chạy\n/goal <điều kiện>   làm tiếp tới khi điều kiện đạt\n\n# Review và ship\n/diff               xem mọi thay đổi chưa commit\n/code-review        tìm bug trong diff\n/simplify           dọn code và sửa luôn\n/security-review    rà lỗ hổng trên branch\n/ship, /steward     mở PR, trông CI và review comment" },
+      { label: "Bảng tra · song song, giữa các phiên, cấu hình", code: "# Chạy song song và chạy nền\n/subtask <việc>     việc phụ, kết quả quay về phiên này\n/fork, /background  tách phiên ra chạy nền\n/tasks              xem và dừng việc đang chạy nền\n/batch <thay đổi>   chia thay đổi lớn ra nhiều worktree\n/loop, /schedule    lặp trong phiên, chạy định kỳ trên cloud\n\n# Giữa các phiên\n/clear <tên>        sang task mới với context sạch\n/resume, /rename    mở lại phiên, đặt tên phiên\n/branch, /rewind    tách nhánh hội thoại, quay về checkpoint\n\n# Cấu hình và chẩn đoán\n/config, /statusline, /terminal-setup\n/doctor, /debug, /hooks\n/plugin             cài plugin, LSP cho C# và TypeScript\n/usage, /insights   xem chi phí, rà lại thói quen" },
+      { label: "Prompt · hỏi Claude nên chạy lệnh nào", code: "Tôi vừa sửa xong bộ lọc trạng thái trong danh sách vận đơn (Angular và API .NET). Trước khi mở PR, trong các lệnh có sẵn của Claude Code nên chạy những lệnh nào, theo thứ tự nào? Mỗi lệnh giải thích một câu nó kiểm tra gì. Chưa chạy lệnh nào." },
+      { label: "Trong Claude Code · xem bản đang dùng có gì mới", code: "/release-notes" }
+    ],
+    tips: [
+      "Một số tên quen thuộc là alias: /review là /code-review, /cost và /stats mở /usage, /checkpoint và /undo mở /rewind, /bg là /background, /new và /reset là /clear.",
+      "Lệnh đã bị gỡ mà blog cũ còn nhắc: /pr-comments (cứ bảo Claude đọc comment của PR, nó sẽ dùng gh), /vim (vào /config, mục Editor mode), /ultraplan (dùng Plan Mode).",
+      "/copy chép câu trả lời gần nhất. Khi câu trả lời có nhiều code block, nó mở bộ chọn để lấy đúng block; nhấn w để ghi ra file thay vì clipboard. /export lưu cả hội thoại ra file text, tiện đính vào ticket khi bàn giao.",
+      "Trong terminal có thể ghép tối đa sáu skill ở đầu một tin nhắn, như /write-tests /fix-issue 123: các skill cùng nhận phần chữ cuối làm tham số. Chuỗi ghép dừng ở skill chạy dạng subagent như /code-review, hoặc skill nhận lệnh khác làm tham số như /loop.",
+      "Skill của team trong .claude/skills/ hiện cạnh lệnh có sẵn trong menu. Skill trùng tên với một bundled skill sẽ chạy thay bản có sẵn; riêng với code-review, alias /review vẫn gọi bản gốc."
+    ],
+    sources: [
+      { label: "Anthropic · Commands", url: "https://code.claude.com/docs/en/commands" },
+      { label: "Anthropic · Commands across a typical workflow", url: "https://code.claude.com/docs/en/commands#commands-across-a-typical-workflow" },
+      { label: "Anthropic · Bundled skills", url: "https://code.claude.com/docs/en/skills#bundled-skills" }
+    ]
+  },
+  {
+    id: "terminal-setup",
+    category: "basics",
+    level: "Cơ bản",
+    title: "Thiết lập terminal một lần: /terminal-setup, /statusline, /config",
+    summary: "Xuống dòng bằng Shift+Enter, luôn thấy context, branch và model trên status line, đổi setting bằng một câu mô tả.",
+    intro: "Vài phút thiết lập ban đầu giúp mọi phiên sau dễ chịu hơn. /terminal-setup cài phím Shift+Enter để xuống dòng trong những terminal chưa hỗ trợ sẵn. /statusline tạo một thanh trạng thái chạy script trên máy bạn, hiển thị những gì bạn muốn luôn nhìn thấy như phần trăm context, branch Git hay model. /config mở bảng setting, còn skill /update-config sửa settings.json theo mô tả bằng lời, như cho phép một lệnh hay thêm biến môi trường.",
+    benefit: "Status line hiện phần trăm context là cách rẻ nhất để biết lúc nào nên /compact hoặc /clear, thay vì đợi câu trả lời kém tập trung mới nhận ra. Hiện sẵn branch Git cũng tránh được một lỗi kinh điển: giao task cho Claude trong lúc đang đứng nhầm branch của ticket khác. Script status line chạy cục bộ nên không tốn token.",
+    when: [
+      "Lần đầu cài Claude Code trên máy mới, hoặc khi chuyển sang terminal khác như terminal tích hợp của VS Code.",
+      "Hay mở nhiều phiên song song và cần biết ngay phiên nào đang ở repo nào, branch nào, còn bao nhiêu context.",
+      "Muốn đổi một setting nhưng không nhớ key hay file nào: mô tả bằng lời với /update-config.",
+      "Không cần /terminal-setup khi Shift+Enter đã xuống dòng được, như trên Windows Terminal 1.25 trở lên. Ctrl+J, hoặc gõ \\ rồi Enter, luôn xuống dòng ở mọi terminal."
+    ],
+    steps: [
+      "Thử Shift+Enter trong ô nhập. Nếu nó gửi tin nhắn đi luôn và bạn đang dùng terminal của VS Code, Cursor, Zed hay Alacritty bản cũ, chạy /terminal-setup ngay trong terminal đó, không chạy trong tmux. Lệnh ghi keybinding vào cấu hình của terminal và giữ nguyên các binding sẵn có.",
+      "Chạy /statusline kèm mô tả, ví dụ hiện thư mục, branch, model và phần trăm context. Claude Code tạo script trong ~/.claude/ và cập nhật settings; duyệt các lần sửa file khi được hỏi.",
+      "Trên Windows, status line chạy qua Git Bash nếu máy có Git Bash, nếu không thì qua PowerShell. Viết đường dẫn trong command bằng dấu / thay vì \\. Muốn dùng script PowerShell, gọi qua powershell -NoProfile -File như ví dụ bên dưới.",
+      "Mở /config để chỉnh các tùy chọn như theme, editor mode hay session recap. Đã biết key thì đặt thẳng, ví dụ /config theme=dark; gõ /config --help để xem các key được hỗ trợ.",
+      "Với thay đổi trong settings.json như cho phép một lệnh, đặt biến môi trường hay thêm hook, dùng /update-config kèm mô tả. Đọc thay đổi Claude đề xuất trước khi duyệt, nhất là với file settings sẽ được commit cho cả team."
+    ],
+    examples: [
+      { label: "Trong Claude Code · tạo status line", code: "/statusline hiện tên thư mục, branch Git, model và thanh phần trăm context; chuyển sang màu vàng khi context vượt 60%" },
+      { label: "File · ~/.claude/settings.json trên Windows", code: "{\n  \"statusLine\": {\n    \"type\": \"command\",\n    \"command\": \"powershell -NoProfile -File C:/Users/<tên-bạn>/.claude/statusline.ps1\"\n  }\n}" },
+      { label: "File · ~/.claude/statusline.ps1", code: "$data = $input | Out-String | ConvertFrom-Json\n$dir = Split-Path $data.cwd -Leaf\n$branch = git -C $data.cwd branch --show-current 2>$null\n$used = $data.context_window.used_percentage\n$ctx = if ($used) { \" | ctx $used%\" } else { \"\" }\nWrite-Host \"$dir | $branch | $($data.model.display_name)$ctx\"" },
+      { label: "Trong Claude Code · đổi setting bằng lời", code: "/update-config cho phép chạy dotnet test và npm run lint mà không hỏi, chỉ áp dụng cho riêng tôi trong repo này" }
+    ],
+    tips: [
+      "Status line chạy lại khi có câu trả lời mới, sau /compact hay khi đổi permission mode, và không gọi model. Muốn hiện đồng hồ hoặc dữ liệu thay đổi trong lúc phiên đang rảnh, thêm refreshInterval tính bằng giây.",
+      "Thử script với một chuỗi JSON giả trước khi cắm vào settings. Script lỗi thường chỉ làm status line trống trơn mà không báo gì, và đường dẫn dùng dấu \\ là nguyên nhân hay gặp nhất trên Windows.",
+      "Setting cá nhân như status line đặt ở ~/.claude/settings.json. Chỉ đưa vào .claude/settings.json những gì cả team cần, vì file này được commit.",
+      "/keybindings mở file phím tắt. Muốn đảo vai trò, chẳng hạn Enter xuống dòng còn Shift+Enter gửi, map lại hai action chat:newline và chat:submit.",
+      "Trong terminal tích hợp của VS Code, /terminal-setup còn tắt GPU acceleration để tránh chữ bị vỡ. Muốn bật lại, đặt terminal.integrated.gpuAcceleration về auto rồi reload cửa sổ."
+    ],
+    sources: [
+      { label: "Anthropic · Enter multiline prompts", url: "https://code.claude.com/docs/en/terminal-config#enter-multiline-prompts" },
+      { label: "Anthropic · Customize your status line", url: "https://code.claude.com/docs/en/statusline" },
+      { label: "Anthropic · Status line trên Windows", url: "https://code.claude.com/docs/en/statusline#windows-configuration" }
+    ]
+  },
+  {
     id: "stop-old-habits",
     category: "basics",
     level: "Trung cấp",
@@ -443,6 +523,45 @@ window.HANDBOOK_LESSONS = [
       { label: "Anthropic · Give Claude a check to run", url: "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run" },
       { label: "Anthropic · Keep Claude working toward a goal", url: "https://code.claude.com/docs/en/goal" },
       { label: "Simon Willison · First run the tests", url: "https://simonwillison.net/guides/agentic-engineering-patterns/first-run-the-tests/" }
+    ]
+  },
+  {
+    id: "run-verify",
+    category: "workflows",
+    level: "Trung cấp",
+    title: "Kiểm chứng trên app thật với /verify và /run",
+    summary: "Xem thay đổi chạy trên app thật thay vì chỉ tin vào test xanh, và ghi lại cách dựng app để lần sau khỏi dò lại.",
+    intro: "Ba bundled skill này đi cùng nhau. /verify build và chạy app để xác nhận một thay đổi làm đúng điều nó cần làm, không lùi về chạy test hay typecheck cho xong. /run dựng và điều khiển app để bạn tận mắt thấy thay đổi đang chạy. /run-skill-generator ghi lại công thức dựng app của repo thành một skill riêng trong .claude/skills/run-<tên>/, để /run, /verify và mọi agent khác làm theo thay vì tự dò lại mỗi lần.",
+    benefit: "Test xanh chỉ chứng minh những gì test kiểm tra. Một endpoint trả đúng JSON trong integration test vẫn có thể hỏng khi chạy thật vì thiếu đăng ký DI trong Program.cs, hay vì Angular gọi nhầm base URL trong environment.ts. /verify bắt loại lỗi này bằng cách chạy đúng thứ người dùng sẽ chạy.",
+    when: [
+      "Thay đổi chạm tới cách app khởi động hoặc nối các phần với nhau: cấu hình, DI, routing, biến môi trường, migration.",
+      "Claude báo xong một tính năng mà bạn chưa thấy nó chạy lần nào.",
+      "Repo cần nhiều bước mới dựng được (SQL Server qua Docker, file appsettings.Local.json, seed dữ liệu): chạy /run-skill-generator một lần để Claude khỏi phải đoán.",
+      "Không thay cho test tự động. /verify trả lời câu hỏi “lần này có chạy không”, còn regression test giữ cho nó tiếp tục chạy ở những lần sửa sau."
+    ],
+    steps: [
+      "Chạy /verify ngay sau khi Claude báo xong một thay đổi. Không cần cài đặt trước: nó suy ra cách chạy từ loại dự án (CLI, server, giao diện web) và từ README, package.json hay Makefile.",
+      "Khi phải tự dò cách dựng app, /verify ghi lại những gì hiệu quả vào .claude/skills/verify/SKILL.md ở gốc repo. Đọc lại rồi commit file đó; từ đó bản ghi này chạy thay cho /verify mặc định.",
+      "Nếu repo cần nhiều hơn một lệnh khởi động chuẩn, chạy /run-skill-generator. Claude dựng app từ môi trường sạch, ghi lại lệnh cài đặt, biến môi trường và script khởi động, rồi lưu thành skill trong .claude/skills/run-<tên>/.",
+      "Rà skill vừa tạo, bỏ mọi giá trị bí mật, rồi commit để cả team và các agent khác dùng chung. Chạy lại /run-skill-generator mỗi khi quy trình build hay khởi động thay đổi.",
+      "Dùng /run khi chính bạn muốn xem app chạy, chẳng hạn để tự thao tác màn hình vừa sửa; dùng /verify khi muốn Claude tự kiểm chứng và báo lại kết quả."
+    ],
+    examples: [
+      { label: "Trong Claude Code · kiểm chứng thay đổi vừa xong", code: "/verify" },
+      { label: "Trong Claude Code · ghi lại cách dựng app một lần", code: "/run-skill-generator" },
+      { label: "Prompt · nói rõ điều cần thấy khi chạy thật", code: "Dùng skill verify để kiểm chứng bộ lọc hãng vận chuyển vừa thêm: khởi động API và Angular dev server, mở danh sách vận đơn, chọn hãng GHN rồi reload trang. Xác nhận request có carrier=GHN, bảng chỉ còn vận đơn của GHN và bộ lọc vẫn còn sau reload. Báo lại lệnh đã chạy và những gì quan sát được." },
+      { label: "File · nội dung nên có trong .claude/skills/run-shipment-app/SKILL.md", code: "---\nname: run-shipment-app\ndescription: Dựng SQL Server, API .NET và Angular để chạy thử app vận đơn trên máy local.\n---\n1. docker compose -f docker-compose.test.yml up -d   (SQL Server, cổng 14330)\n2. Nếu chưa có src/Api/appsettings.Local.json, copy từ appsettings.Local.example.json\n3. dotnet ef database update --project src/Infrastructure --startup-project src/Api\n4. dotnet run --project src/Api --launch-profile Local   (http://localhost:5080)\n5. cd web && npm ci && npm start   (http://localhost:4200, proxy /api sang 5080)\nSẵn sàng khi: GET http://localhost:5080/health trả 200." }
+    ],
+    tips: [
+      "Khi lúc mở phiên repo đã có project skill tên verify hoặc simplify, hướng dẫn commit của Claude Code yêu cầu Claude chạy skill đó ngay trước mỗi commit, trừ thay đổi chỉ chạm docs hay test. Bản /verify được ghi ở gốc repo cũng tính, bản bundled thì không. Cần Claude Code v2.1.286 trở lên.",
+      "Claude chỉ sửa file công thức khi nó dẫn một lần chạy đi sai, như một lệnh lỗi hay thiếu bước. Vì vậy commit file đó không sinh ra diff vụn ở mỗi phiên.",
+      "Với giao diện web cần thao tác nhiều bước, đọc console và network, kết hợp với Claude in Chrome như trong bài kiểm thử qua giao diện thật.",
+      "Dựng app nghĩa là chạy migration, seed dữ liệu và mở cổng mạng. Chỉ trỏ tới database local hoặc database test; đừng để connection string production trong file env mà công thức đọc."
+    ],
+    sources: [
+      { label: "Anthropic · Run and verify your app", url: "https://code.claude.com/docs/en/skills#run-and-verify-your-app" },
+      { label: "Anthropic · Run your checks before each commit", url: "https://code.claude.com/docs/en/skills#run-your-checks-before-each-commit" },
+      { label: "Simon Willison · Agentic manual testing", url: "https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/" }
     ]
   },
   {
@@ -627,6 +746,47 @@ window.HANDBOOK_LESSONS = [
     ]
   },
   {
+    id: "parallel-commands",
+    category: "context",
+    level: "Trung cấp",
+    title: "Tách việc phụ bằng /subtask, /fork và /background",
+    summary: "Chọn lệnh theo một câu hỏi: kết quả cần quay về phiên này, hay việc đó nên chạy thành phiên riêng?",
+    intro: "Đang làm dở một task mà nảy ra việc phụ, như viết test cho phần vừa sửa hay điều tra một test chập chờn, bạn có mấy lựa chọn khác nhau. /subtask giao việc cho một forked subagent thừa hưởng toàn bộ hội thoại, chạy nền và gửi kết quả về phiên hiện tại. /fork sao chép hội thoại thành một phiên nền độc lập, chạy song song với phiên này. /background chuyển chính phiên hiện tại ra chạy nền để giải phóng terminal. /tasks liệt kê mọi việc đang chạy nền trong phiên để bạn xem, mở hoặc dừng.",
+    benefit: "Chọn sai lệnh tốn kém theo hai kiểu. Giao cho một subagent mới việc cần nhiều bối cảnh thì nó phải đọc lại mọi thứ từ đầu. Còn để một việc phụ dài chạy ngay trong hội thoại chính thì log, output test và các lần thử của nó nằm lại trong context ở mọi lượt sau. Forked subagent dùng chung prompt cache với phiên cha nên rẻ hơn subagent mới khi cần cùng bối cảnh, và chỉ có kết quả cuối quay về.",
+    when: [
+      "Việc phụ cần hiểu những gì đã bàn và kết quả nên quay về phiên này: /subtask, ví dụ viết unit test cho phần parser vừa sửa trong lúc bạn làm tiếp phần API.",
+      "Muốn tách hẳn một hướng ra phiên riêng, có commit và PR riêng, trong khi phiên này làm việc khác: /fork kèm prompt.",
+      "Phiên hiện tại sắp chạy lâu, như cả suite test kèm sửa lỗi, mà bạn cần terminal cho việc khác: /background.",
+      "Chỉ cần hỏi lại điều đã có trong hội thoại thì /btw là đủ; muốn tự mình thử một hướng khác thì dùng /branch. Đừng tách những sửa nhỏ: công khởi động và theo dõi lớn hơn phần việc."
+    ],
+    steps: [
+      "Tự hỏi hai câu: kết quả có cần quay về phiên này không, và việc đó có sửa cùng file với bạn không. Cần quay về thì dùng /subtask; tách hẳn thì dùng /fork; muốn rảnh tay khỏi chính phiên này thì dùng /background.",
+      "Với /subtask, viết task cụ thể kèm đầu ra mong muốn. Fork hiện trong một panel dưới ô nhập: mũi tên để chọn, Enter để mở transcript và gửi thêm chỉ dẫn, x để dừng. Khi xong, kết quả đến như một tin nhắn trong hội thoại chính.",
+      "Với /fork, truyền prompt để bản sao bắt đầu làm ngay. Bản sao mang theo model, permission mode, effort và các quyền đã cấp trong phiên. Claude Code yêu cầu nó tạo worktree riêng trước khi sửa code, nên nó không giẫm lên file bạn đang mở.",
+      "Theo dõi việc nền bằng /tasks trong phiên, hoặc chạy claude agents từ shell để xem mọi phiên đang chạy nền trên máy và phiên nào đang chờ bạn trả lời. Agent view vẫn đang ở dạng research preview.",
+      "Khi kết quả về, đọc như đọc PR của người khác: chạy lại test liên quan và xem diff trước khi ghép vào việc chính."
+    ],
+    examples: [
+      { label: "Trong Claude Code · việc phụ có kết quả quay về", code: "/subtask viết unit test cho ShipmentStatusParser với các trạng thái carrier trong fixtures/carrier-status.json, chạy dotnet test tests/Api.Tests --filter ShipmentStatusParserTests và báo test nào fail kèm lý do. Không sửa code production." },
+      { label: "Trong Claude Code · tách một hướng thành phiên riêng", code: "/fork thử thay polling ETA bằng SignalR cho trang chi tiết vận đơn trên một branch mới. Chỉ làm bản spike tối thiểu, commit, mở draft PR và ghi rõ những gì chưa xử lý." },
+      { label: "Trong Claude Code · đẩy phiên ra nền rồi làm việc khác", code: "/bg chạy toàn bộ tests/Api.Tests, sửa các test fail do đổi DeliveryDate sang datetimeoffset, không nới lỏng assertion nào" },
+      { label: "Terminal · xem mọi phiên đang chạy nền", code: "claude agents" },
+      { label: "Trong Claude Code · xem và dừng việc nền của phiên", code: "/tasks" }
+    ],
+    tips: [
+      "Phiên được chuyển ra nền bằng /background vẫn sửa file ngay trong thư mục cũ, không tự sang worktree. Trong lúc nó chạy, đừng sửa cùng những file đó ở terminal khác.",
+      "Fork tạo bởi /subtask làm việc trong cùng checkout với bạn. Giao cho nó việc ít đụng tới file bạn đang sửa, như viết test mới hay điều tra chỉ đọc.",
+      "Đang xem câu trả lời của /btw mà muốn đi tiếp với tool thật, nhấn f để biến câu hỏi đó thành một fork chạy nền.",
+      "Mỗi phiên và subagent chạy song song đều tiêu usage riêng. Ba việc nhỏ làm tuần tự trong một phiên tốt thường rẻ hơn ba phiên nền.",
+      "Nếu agent view bị tắt trong settings, /subtask không có và /fork sẽ tạo forked subagent thay vì phiên nền. Thấy lệnh chạy khác với mô tả ở đây thì kiểm tra điều này trước."
+    ],
+    sources: [
+      { label: "Anthropic · Run agents in parallel", url: "https://code.claude.com/docs/en/agents" },
+      { label: "Anthropic · Fork the current conversation", url: "https://code.claude.com/docs/en/sub-agents#fork-the-current-conversation" },
+      { label: "Anthropic · Send or copy a session to the background", url: "https://code.claude.com/docs/en/agent-view#send-or-copy-a-session-to-the-background" }
+    ]
+  },
+  {
     id: "spec-review",
     category: "context",
     level: "Trung cấp",
@@ -667,7 +827,7 @@ window.HANDBOOK_LESSONS = [
     level: "Trung cấp",
     title: "Tự review trước khi mở PR với /code-review",
     summary: "Để một reviewer chưa thấy quá trình viết code đọc diff, rồi tự kiểm chứng trước khi nhờ đồng nghiệp.",
-    intro: "/code-review chạy review trong một subagent mới, không đọc cuộc hội thoại đã sinh ra code, nên không bị lập luận của người viết dẫn dắt. Mặc định nó đọc các commit chưa push cùng thay đổi chưa commit; bạn cũng có thể trỏ tới một PR, một range commit hay một thư mục. Đi kèm còn có /security-review để tìm lỗ hổng bảo mật và /simplify để tìm chỗ dọn code.",
+    intro: "/code-review chạy review trong một subagent mới, không đọc cuộc hội thoại đã sinh ra code, nên không bị lập luận của người viết dẫn dắt. Mặc định nó đọc các commit chưa push cùng thay đổi chưa commit; bạn cũng có thể trỏ tới một PR, một range commit hay một thư mục. Đi kèm còn có /security-review để tìm lỗ hổng bảo mật và /simplify để dọn code.",
     benefit: "Mở PR với hàng trăm dòng agent viết mà bạn chưa tự kiểm chứng là đẩy phần việc thật sang reviewer. Một vòng /code-review bắt được bug logic, case null bị bỏ quên hay điều kiện bị đảo trước khi đồng nghiệp phải đọc, và bạn mở PR kèm bằng chứng đã kiểm tra.",
     when: [
       "Trước mỗi PR mà Claude viết phần lớn code, nhất là PR chạm logic nghiệp vụ hoặc dữ liệu.",
@@ -680,7 +840,7 @@ window.HANDBOOK_LESSONS = [
       "Chọn effort theo mục đích: /code-review low chỉ báo những finding chắc chắn nhất, ít false positive; high mở rộng phạm vi khi thay đổi rủi ro.",
       "Đọc từng finding và tự kiểm chứng finding quan trọng nhất trên branch. Finding nào không tái hiện được thì ghi lại lý do bỏ qua.",
       "Muốn Claude sửa luôn, thêm --fix. Review chạy nền ghi thẳng vào working tree, nằm ngoài checkpoint, nên commit trước khi chạy để dễ hoàn tác bằng Git.",
-      "Với thay đổi nhạy cảm, chạy thêm /security-review. Khi PR đã ổn về tính đúng đắn, /simplify gợi ý chỗ dọn code; chỉ áp dụng những gì thực sự làm code dễ đọc hơn."
+      "Với thay đổi nhạy cảm, chạy thêm /security-review; khi đã ổn về tính đúng đắn, chạy /simplify để dọn code. Bài “Dọn code bằng /simplify, rà bảo mật bằng /security-review” hướng dẫn chi tiết hai lệnh này."
     ],
     examples: [
       { label: "Trong Claude Code · review branch hiện tại", code: "/code-review" },
@@ -692,12 +852,57 @@ window.HANDBOOK_LESSONS = [
       "Subagent chỉ có Read, Grep, Glob thì không thể sửa gì. Giới hạn này do Claude Code cưỡng chế, không phụ thuộc lời dặn trong prompt.",
       "Phiên thứ hai cũng là một reviewer độc lập dễ có: phiên A viết code, phiên B review @file vừa sửa, bạn mang finding về phiên A.",
       "Trong PR description, ghi rõ bạn đã kiểm chứng những gì: lệnh test đã chạy, thao tác thủ công, ảnh chụp. Đó là cách cho reviewer biết thời gian của họ không bị lãng phí.",
-      "/code-review có đọc CLAUDE.md. Quy ước review riêng như “mọi endpoint mới phải có trong openapi.yaml” nên nằm ở CLAUDE.md hoặc rule để reviewer cũng thấy."
+      "/code-review có đọc CLAUDE.md. Quy ước review riêng như “mọi endpoint mới phải có trong openapi.yaml” nên nằm ở CLAUDE.md hoặc rule để reviewer cũng thấy.",
+      "Với PR lớn hoặc rủi ro cao, /code-review ultra chạy review nhiều agent trên cloud và xác minh từng finding trước khi báo. Lệnh cần đăng nhập tài khoản claude.ai; gói Pro, Max và Ultra có 3 lần chạy miễn phí, sau đó tính vào usage credits."
     ],
     sources: [
       { label: "Anthropic · Review locally with /code-review", url: "https://code.claude.com/docs/en/code-review-local" },
+      { label: "Anthropic · Find bugs with ultrareview", url: "https://code.claude.com/docs/en/ultrareview" },
       { label: "Anthropic · Know what subagents cost", url: "https://code.claude.com/docs/en/best-practices#know-what-subagents-cost" },
       { label: "Simon Willison · Anti-patterns: things to avoid", url: "https://simonwillison.net/guides/agentic-engineering-patterns/anti-patterns/" }
+    ]
+  },
+  {
+    id: "simplify-security",
+    category: "context",
+    level: "Trung cấp",
+    title: "Dọn code bằng /simplify, rà bảo mật bằng /security-review",
+    summary: "Hai lượt rà bổ sung cho /code-review: một lượt làm code gọn hơn, một lượt tìm lỗ hổng trước khi mở PR.",
+    intro: "/code-review tìm bug về tính đúng đắn, còn hai lệnh này nhìn diff từ góc khác. /simplify chạy song song bốn agent rà phần code vừa đổi: có tái dùng được helper sẵn có không, chỗ nào làm đơn giản hơn được, chỗ nào chạy kém hiệu quả, và thay đổi có đặt đúng tầng abstraction không. Sau đó nó sửa luôn. /security-review đọc diff giữa branch hiện tại và default branch trên origin, tìm các rủi ro như injection, lỗi xác thực và phân quyền, lộ dữ liệu, rồi giải thích từng vấn đề.",
+    benefit: "Code do agent viết thường chạy đúng nhưng dài: tự viết lại hàm format ngày mà repo đã có, thêm một lớp wrapper không ai cần, gọi database trong vòng lặp. Reviewer gặp những thứ này phải comment từng chỗ. Một lượt /simplify trước khi mở PR dọn phần lớn chúng đi. Còn /security-review đưa bước rà bảo mật vào vòng làm việc hằng ngày, lúc lỗ hổng còn rẻ để sửa nhất.",
+    when: [
+      "/simplify: tính năng đã chạy đúng và test đã xanh, giờ muốn diff gọn lại trước khi nhờ người khác review.",
+      "/security-review: thay đổi chạm xác thực, phân quyền, input người dùng, câu truy vấn SQL, upload file hay gọi ra hệ thống ngoài.",
+      "Trước khi mở một PR lớn mà Claude viết phần nhiều, chạy lần lượt /code-review, /simplify rồi /security-review.",
+      "Đừng dùng /simplify để tìm bug vì nó không xét đúng sai. /security-review cũng chỉ xem thay đổi trên branch, không thay cho việc quét cả repo hay công cụ static analysis trong CI."
+    ],
+    steps: [
+      "Chạy /code-review và sửa xong bug trước. Dọn code trên một bản còn lỗi chỉ làm diff khó đọc hơn.",
+      "Commit trước khi chạy /simplify, vì nó sửa thẳng vào working tree. Không truyền gì thì nó rà phần code vừa đổi; truyền đường dẫn hoặc số PR để giới hạn phạm vi.",
+      "Đọc diff mà /simplify tạo ra như đọc PR của đồng nghiệp. Giữ những chỗ làm code dễ đọc hơn, hoàn tác chỗ đổi hành vi hoặc gộp code quá tay, rồi chạy lại test.",
+      "Chạy /security-review. Lệnh so branch hiện tại với default branch trên origin, nên repo cần có remote origin và ref origin/HEAD. Với mỗi finding, yêu cầu Claude chỉ ra đường đi của dữ liệu từ input tới chỗ nguy hiểm và một request cụ thể khai thác được, rồi mới sửa.",
+      "Sửa xong thì viết test cho chính lỗ hổng đó, ví dụ user của khách A gọi vận đơn của khách B phải nhận 404, để nó không quay lại."
+    ],
+    examples: [
+      { label: "Trong Claude Code · dọn phần vừa sửa", code: "/simplify" },
+      { label: "Trong Claude Code · dọn trong một thư mục", code: "/simplify src/Api/Shipments" },
+      { label: "Trong Claude Code · rà bảo mật cho branch", code: "/security-review" },
+      { label: "Prompt · kiểm chứng một finding bảo mật", code: "Lấy finding về IDOR ở endpoint GET /api/shipments/{id}. Chứng minh bằng một request cụ thể: user của khách A có đọc được vận đơn của khách B không? Dẫn chỗ lấy customerId từ token và câu query trong ShipmentRepository. Nếu đúng là lỗ hổng, viết integration test tái hiện trước rồi mới sửa." },
+      { label: "Terminal · khi /security-review báo thiếu origin/HEAD", code: "git fetch origin\ngit remote set-head origin --auto" }
+    ],
+    tips: [
+      "Bài viết và ghi chú cũ có thể tả /simplify là lệnh tìm bug và tự sửa: đó là tên cũ của /code-review trước bản v2.1.147. /simplify hiện nay chỉ dọn code. Script cũ dùng /simplify để tìm bug nên đổi sang /code-review --fix.",
+      "Ở effort cao, /code-review cũng góp ý dọn code. Nhưng /simplify chỉ tập trung vào việc đó và sửa luôn, nên hợp với lượt hoàn thiện cuối cùng.",
+      "Có thể tùy biến /security-review: chép file security-review.md từ repo claude-code-security-review của Anthropic vào .claude/commands/, rồi thêm quy định riêng như cách lọc false positive hay quy tắc không log dữ liệu khách hàng.",
+      "Muốn Claude tự rà bảo mật ngay trong lúc viết, cài plugin security-guidance từ marketplace chính thức. Plugin kiểm tra ở mỗi lần sửa file, cuối mỗi lượt và mỗi lần Claude commit; /security-review là lượt rà theo yêu cầu, bổ sung cho nó.",
+      "Kết quả rà bảo mật là manh mối chứ chưa phải kết luận, và model có thể bỏ sót. Vẫn giữ static analysis và dependency scanner trong pipeline Azure DevOps."
+    ],
+    sources: [
+      { label: "Anthropic · Commands", url: "https://code.claude.com/docs/en/commands" },
+      { label: "Anthropic Blog · Automate security reviews with Claude Code", url: "https://claude.com/blog/automate-security-reviews-with-claude-code" },
+      { label: "Anthropic · How this fits with other security tools", url: "https://code.claude.com/docs/en/security-guidance#how-this-fits-with-other-security-tools" },
+      { label: "Anthropic · /security-review fails without origin/HEAD", url: "https://code.claude.com/docs/en/errors#security-review-fails-without-origin-head" },
+      { label: "Anthropic · claude-code-security-review", url: "https://github.com/anthropics/claude-code-security-review" }
     ]
   },
   {
@@ -766,12 +971,54 @@ window.HANDBOOK_LESSONS = [
     tips: [
       "Browser dùng phiên đăng nhập thật của bạn. Chỉ cho Claude thao tác trên dev hoặc staging với tài khoản test, không thao tác trên production.",
       "Yêu cầu Claude đọc console và network song song với màn hình. Một lỗi JavaScript trong console thường giải thích ngay vì sao UI không cập nhật.",
-      "Với kịch bản phải chạy lại sau mỗi lần sửa, chạy /run-skill-generator một lần để /run và /verify biết cách dựng app của repo, kể cả database và file env cần có.",
+      "Muốn Claude tự dựng app trước khi mở browser, dùng /verify. Bài “Kiểm chứng trên app thật với /verify và /run” hướng dẫn ghi lại cách dựng app một lần, kể cả database và file env cần có.",
       "Ghi kỳ vọng trước khi kiểm thử. Lấy chính UI hiện tại làm đáp án là cách nhanh nhất để bỏ sót bug."
     ],
     sources: [
       { label: "Anthropic · Use Claude Code with Chrome", url: "https://code.claude.com/docs/en/chrome" },
       { label: "Simon Willison · Agentic manual testing", url: "https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/" }
+    ]
+  },
+  {
+    id: "ship-pr",
+    category: "workflows",
+    level: "Trung cấp",
+    title: "Đưa thay đổi thành PR với /diff, /ship và /steward",
+    summary: "Xem lại diff, để Claude commit, mở PR, tự review rồi trông CI và review comment cho tới khi sẵn sàng merge.",
+    intro: "Ba lệnh này phủ đoạn cuối của một task. /diff mở danh sách file đã đổi cùng diff của từng file, gồm cả phần Claude sửa lẫn phần bạn sửa tay, và cho xem riêng từng lượt sửa của Claude. /ship commit phần việc, push branch, mở GitHub pull request nếu chưa có, review bằng /code-review, rồi bắt đầu một watch: Claude theo dõi PR ngay trong phiên, sửa khi check fail, xử lý conflict và trả lời review comment. /steward bỏ qua bước review và chỉ bắt đầu watch cho PR đã mở. Người merge vẫn là bạn.",
+    benefit: "Phần tốn thời gian của một PR thường đến sau khi mở: lint fail vì một import thừa, conflict với main sau khi người khác merge, reviewer hỏi lại một tên biến. Mỗi lần như vậy bạn phải quay lại branch, nhớ lại bối cảnh rồi push lại. Watch làm những việc lặt vặt đó ngay trong phiên đã viết code, nơi Claude còn nhớ vì sao từng dòng được viết như vậy.",
+    when: [
+      "/diff: trước mọi lần commit, để tự xem Claude đã đổi những gì, kể cả những file bạn không ngờ tới.",
+      "/ship: thay đổi đã xong và đã tự kiểm chứng, repo nằm trên GitHub, bạn muốn PR được mở và chăm sóc tới lúc sẵn sàng merge.",
+      "/steward: PR đã mở và không cần review thêm, hoặc một watch vừa kết thúc và bạn muốn bật lại.",
+      "Đừng chạy /ship khi working tree còn file nháp, file .env hay thay đổi thử nghiệm: nó có thể commit mọi thay đổi chưa commit, kể cả file mới. Cũng đừng bật watch ở repo mà bạn không tin mọi người có quyền push hay merge."
+    ],
+    steps: [
+      "Chạy /diff để rà lại thay đổi. Trong dialog, Tab chuyển sang bộ chọn source để xem riêng từng lượt sửa T1, T2 của Claude; khi đang xem diff một file, Tab tới nút ask để đính diff đó vào prompt kế tiếp. Ở fullscreen rendering, /diff mở thành panel cạnh hội thoại và tự cập nhật.",
+      "Dọn working tree: xem git status, xóa hoặc stash file không thuộc PR bằng git stash push -u -- <file>, và tự kiểm tra không có secret trong file. /ship chỉ nhận ra secret qua tên file như .env.",
+      "Chuẩn bị công cụ: GitHub CLI 2.63 trở lên đã gh auth login, git 2.38 trở lên. Chọn auto mode nếu muốn watch tự chạy; ở Manual mode, Claude dừng chờ ở mỗi lần hỏi quyền.",
+      "Gõ /ship trong chính phiên đã làm task, vì commit message được viết từ hội thoại. Trước khi commit và trước khi push có một dòng kết thúc bằng Esc to cancel; không làm gì thì /ship tiếp tục sau vài giây. Đang ở default branch thì nó tạo branch mới và chuyển checkout sang đó. Cần draft PR, base branch khác hay PR template của repo thì tự mở PR trước rồi mới gõ /ship.",
+      "Trong lúc watch chạy, giữ phiên mở, máy không ngủ và branch đang được checkout. Gõ /tasks để thấy watch, /ship stop để dừng. Khi check xanh và comment đã được trả lời, Claude báo trong phiên; bạn đọc lại PR và tự merge."
+    ],
+    examples: [
+      { label: "Trong Claude Code · xem lại thay đổi trước khi commit", code: "/diff" },
+      { label: "Trong Claude Code · mở PR, review ở effort medium", code: "/ship medium" },
+      { label: "Prompt · muốn duyệt trước khi Claude hành động", code: "Từ giờ đừng push code hay trả lời reviewer khi chưa hỏi tôi. Hiện các finding của review rồi chờ tôi chọn finding nào cần sửa." },
+      { label: "Terminal · Azure Repos, push và mở PR trước", code: "git push -u origin feature/LOG-118-eta-fallback\naz repos pr create --source-branch feature/LOG-118-eta-fallback --target-branch main --title \"LOG-118: fallback ETA khi carrier trả null\"" },
+      { label: "Trong Claude Code · review và trông branch trên Azure Repos", code: "/ship origin/main" }
+    ],
+    tips: [
+      "Trên Windows chạy trực tiếp, không qua WSL, /ship vẫn mở PR và review nhưng không bắt đầu watch. Muốn có watch thì chạy Claude Code trong WSL, hoặc dùng /autofix-pr để một cloud session trông PR thay bạn (cần gh và quyền dùng cloud session).",
+      "Với Azure Repos, GitLab hay Bitbucket, /ship không commit, push hay mở PR. Push branch và mở PR trước, rồi chạy /ship kèm base branch. Watch ở đó có thể gộp main vào branch và push bản sửa, nhưng không trả lời comment, chạy lại check hay đọc log CI.",
+      "Watch dùng tài khoản gh và git của bạn, nên mọi comment và commit đều mang tên bạn. Claude Code chặn lệnh merge, approve, bật auto-merge và force-push khi Claude tự hành động; nhưng nếu PR đã bật auto-merge thì một lần push sửa lỗi vẫn có thể dẫn tới merge.",
+      "Muốn mọi watch trong repo biết check nào quan trọng và chạy test thế nào, ghi hướng dẫn vào .claude/skills/steward/SKILL.md ở gốc repo. Ai có quyền merge vào repo cũng sửa được file này, nên review nó như code.",
+      "Một lần nhấn Esc hay Ctrl+C, chạy /clear, /resume, hoặc checkout sang branch khác đều có thể kết thúc watch ngay. Cần làm việc khác trong lúc chờ, mở một clone thứ hai và một phiên mới ở đó."
+    ],
+    sources: [
+      { label: "Anthropic · Get a pull request ready with /ship and /steward", url: "https://code.claude.com/docs/en/ship-command" },
+      { label: "Anthropic · Watch a branch on another host", url: "https://code.claude.com/docs/en/ship-command#watch-a-branch-on-another-host" },
+      { label: "Anthropic · Review changes with /diff", url: "https://code.claude.com/docs/en/interactive-mode#review-changes-with-%2Fdiff" },
+      { label: "Microsoft · az repos pr create", url: "https://learn.microsoft.com/en-us/cli/azure/repos/pr?view=azure-cli-latest#az-repos-pr-create" }
     ]
   },
   {
@@ -843,6 +1090,45 @@ window.HANDBOOK_LESSONS = [
       { label: "Microsoft · Đọc log Azure Pipelines", url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/troubleshooting/review-logs?view=azure-devops" },
       { label: "Microsoft · Chẩn đoán NETSDK1045", url: "https://learn.microsoft.com/en-us/dotnet/core/tools/sdk-errors/netsdk1045" },
       { label: "Anthropic · Fix bugs efficiently", url: "https://code.claude.com/docs/en/common-workflows#fix-bugs-efficiently" }
+    ]
+  },
+  {
+    id: "insights-retro",
+    category: "context",
+    level: "Trung cấp",
+    title: "Nhìn lại cách làm việc với /insights",
+    summary: "Mỗi tháng một lần, để Claude đọc các phiên gần đây và chỉ ra chỗ bạn hay mắc kẹt, rồi biến phát hiện thành CLAUDE.md, skill hay hook.",
+    intro: "/insights phân tích các phiên Claude Code gần đây trên máy bạn và viết một báo cáo HTML: bạn làm việc với những dự án nào, dùng Claude Code ra sao, chỗ nào hay trục trặc như yêu cầu bị hiểu sai hay code lỗi, và tính năng nào nên thử. Mỗi lần chạy đọc tối đa 200 phiên chưa phân tích và bỏ qua phiên quá ngắn. Báo cáo mới nhất nằm ở ~/.claude/usage-data/report.html, kèm một bản có dấu thời gian cho mỗi lần chạy.",
+    benefit: "Tự nhìn ra thói quen của chính mình rất khó. Báo cáo có thể chỉ ra rằng bạn gõ lại cùng một prompt ba bước gần như mỗi ngày, hay Claude thường báo xong trước khi chạy test. Đó là tín hiệu để thêm một dòng CLAUDE.md, viết một skill hoặc thêm một hook kiểm tra, thay vì tiếp tục sửa tay trong chat.",
+    when: [
+      "Định kỳ mỗi tháng, chẳng hạn ngay trước buổi retro của sprint. Chạy hằng tuần thường quá ít phiên để thấy xu hướng.",
+      "Cảm thấy làm việc với Claude chậm hoặc phải sửa đi sửa lại mà không chỉ ra được vì sao.",
+      "Trưởng nhóm muốn truyền cách làm cho người mới: /team-onboarding dựng một bản hướng dẫn từ lịch sử dùng của bạn.",
+      "Chưa cần chạy khi mới dùng vài phiên. Báo cáo dựa trên sự lặp lại; ít dữ liệu thì gợi ý cũng hời hợt."
+    ],
+    steps: [
+      "Chạy /insights trong một phiên bất kỳ. Lệnh tốn token như một lượt phân tích bình thường và chỉ đọc lịch sử phiên trên máy này, không gồm phiên trên thiết bị khác hay trên claude.ai.",
+      "Đọc phần tóm tắt và phần những chỗ trục trặc trước. Với mỗi vấn đề lặp lại, tìm ví dụ cụ thể trong báo cáo để chắc đó là thói quen thật chứ không phải một phiên xui.",
+      "Chọn tối đa hai thay đổi để làm ngay: một lời nhắc lặp lại chuyển thành dòng CLAUDE.md, một quy trình gõ lại nhiều lần chuyển thành skill, hoặc những lần “báo xong khi chưa test” chuyển thành hook hay phép kiểm tra trong prompt.",
+      "Coi gợi ý trong báo cáo là bản nháp. Chúng được rút ra từ sự lặp lại chứ không từ đánh giá đúng sai, nên có thể biến một thói quen xấu thành quy tắc. Đọc kỹ trước khi dán vào CLAUDE.md.",
+      "Lưu bản báo cáo muốn so sánh ra ngoài ~/.claude, vì Claude Code xóa báo cáo cũ theo cleanupPeriodDays (mặc định 30 ngày) như mọi dữ liệu phiên khác. Tháng sau chạy lại và so xem trục trặc cũ có giảm không."
+    ],
+    examples: [
+      { label: "Trong Claude Code · tạo báo cáo", code: "/insights" },
+      { label: "Terminal · PowerShell, mở và lưu lại báo cáo", code: "Start-Process \"$HOME\\.claude\\usage-data\\report.html\"\nCopy-Item \"$HOME\\.claude\\usage-data\\report.html\" \"D:\\notes\\claude-insights-2026-11.html\"" },
+      { label: "Prompt · biến một phát hiện thành thay đổi cụ thể", code: "Báo cáo /insights nói tôi hay phải nhắc chạy ShipmentLookupTests sau khi sửa API, và Claude thường báo xong trước khi chạy test. Đề xuất hai thay đổi: một dòng cho CLAUDE.md và một Stop hook hoặc phép kiểm tra phù hợp hơn. Nêu lý do chọn, chưa ghi file." },
+      { label: "Trong Claude Code · dựng hướng dẫn onboarding cho đồng đội", code: "/team-onboarding" }
+    ],
+    tips: [
+      "Khi auto mode có sẵn mà phần lớn phiên gần đây không dùng nó, báo cáo có thể ước tính bao nhiêu lần hỏi quyền auto mode đã xử lý được. Đây là số liệu tốt để quyết định có bật auto mode hay không.",
+      "/usage trả lời câu hỏi “chi phí nằm ở đâu”, /insights trả lời “mình làm việc thế nào”. Hai lệnh bổ sung cho nhau; /doctor cũng đề xuất thay đổi dựa trên số liệu /usage của 7 ngày gần nhất.",
+      "/team-onboarding đọc các phiên, lệnh và MCP server bạn dùng trong 30 ngày qua để viết một hướng dẫn markdown mà đồng đội dán vào làm tin nhắn đầu tiên. Với gói Team và Enterprise, nó trả thêm link chia sẻ mở thẳng trong Claude Code. Rà lại trước khi gửi, vì hướng dẫn phản ánh thói quen của riêng bạn.",
+      "Báo cáo nằm trên máy bạn nhưng có thể trích nội dung từ các phiên. Đọc lại trước khi chia sẻ, nhất là khi phiên từng chứa log hay dữ liệu khách hàng."
+    ],
+    sources: [
+      { label: "Anthropic · Analyze your usage patterns", url: "https://code.claude.com/docs/en/costs#analyze-your-usage-patterns" },
+      { label: "SSW Rules · Do you use /insights with Claude Code?", url: "https://www.ssw.com.au/rules/use-claude-insights" },
+      { label: "Anthropic · Commands", url: "https://code.claude.com/docs/en/commands" }
     ]
   },
   {
@@ -990,6 +1276,47 @@ window.HANDBOOK_LESSONS = [
       { label: "Anthropic · Connect the tools Claude needs", url: "https://code.claude.com/docs/en/best-practices#connect-the-tools-claude-needs" },
       { label: "Anthropic · Connect Claude Code to tools via MCP", url: "https://code.claude.com/docs/en/mcp" },
       { label: "Microsoft · Azure DevOps CLI", url: "https://learn.microsoft.com/en-us/azure/devops/cli/?view=azure-devops" }
+    ]
+  },
+  {
+    id: "plugin-marketplace",
+    category: "advanced",
+    level: "Trung cấp",
+    title: "Cài plugin với /plugin, bắt đầu từ LSP cho C# và TypeScript",
+    summary: "Dùng /plugin để tìm, cài và quản lý plugin; bắt đầu bằng code intelligence để Claude thấy lỗi type ngay sau khi sửa.",
+    intro: "Plugin đóng gói skill, hook, subagent, MCP server hay language server thành một thứ cài được bằng một lệnh. /plugin mở bảng quản lý với các tab Discover, Installed, Marketplaces và Errors. Marketplace chính thức claude-plugins-official được thêm sẵn khi bạn mở terminal lần đầu. Với dev .NET và Angular, plugin đáng cài đầu tiên là code intelligence: csharp-lsp và typescript-lsp nối Claude Code với language server, nên sau mỗi lần sửa Claude nhận được lỗi type, thiếu import, và tìm định nghĩa theo symbol thay vì tìm chuỗi.",
+    benefit: "Không có language server, Claude chỉ biết mình viết sai kiểu khi chạy dotnet build hay ng build, thường là vài lượt sau. Có nó, dòng “Found 2 new diagnostic issues” hiện ngay dưới lần sửa và Claude sửa luôn trong cùng lượt. Với solution lớn, tìm theo symbol cũng chính xác hơn grep khi một tên như Shipment xuất hiện ở hàng trăm chỗ.",
+    when: [
+      "Làm việc với C#, TypeScript hay ngôn ngữ có type khác mà Claude thường chỉ phát hiện lỗi khi build.",
+      "Team muốn dùng chung một bộ công cụ như security-guidance hay commit-commands mà không ai phải tự chép file cấu hình.",
+      "Thấy hộp thoại LSP plugin recommendation: Claude Code phát hiện language server đã có trên máy và đề nghị cài plugin tương ứng.",
+      "Đừng cài plugin chỉ vì nó phổ biến. Plugin có thể chạy hook và MCP server trên máy bạn, và skill hay tool của nó chiếm context ở mọi phiên."
+    ],
+    steps: [
+      "Cài language server trước, vì plugin chỉ khai báo lệnh khởi động chứ không kèm binary: dotnet tool install --global csharp-ls cho C# (cần .NET SDK 6.0 trở lên), npm install -g typescript-language-server typescript cho TypeScript. Kiểm tra bằng Get-Command trong chính shell bạn dùng để mở claude.",
+      "Trong phiên, chạy /plugin install csharp-lsp@claude-plugins-official, chọn scope rồi xác nhận; làm tương tự với typescript-lsp. Nếu thông báo yêu cầu, chạy /reload-plugins hoặc mở phiên mới.",
+      "Kiểm tra: nhờ Claude cố ý tạo một lỗi type trong một file .cs rồi sửa lại. Thấy dòng Found N new diagnostic issues nghĩa là server đã chạy; nhấn Ctrl+O để đọc chi tiết. Không thấy thì mở tab Errors trong /plugin.",
+      "Chọn scope có chủ đích: user cho mọi repo trên máy bạn, project ghi vào .claude/settings.json để bật cho cả team, local chỉ cho bạn trong repo này. Với project scope, mỗi người vẫn phải chạy claude plugin install kèm --scope project một lần trên clone của mình.",
+      "Khi cần thêm, duyệt tab Discover hoặc Claude Marketplace trên web. Trước khi cài, xem plugin thêm những gì (hook, MCP server, skill); định kỳ chạy /doctor để tìm plugin ít dùng mà tốn context."
+    ],
+    examples: [
+      { label: "Terminal · PowerShell, cài language server", code: "dotnet tool install --global csharp-ls\nnpm install -g typescript-language-server typescript\nGet-Command csharp-ls, typescript-language-server" },
+      { label: "Trong Claude Code · cài plugin LSP", code: "/plugin install csharp-lsp@claude-plugins-official" },
+      { label: "File · .claude/settings.json, bật plugin cho cả team", code: "{\n  \"enabledPlugins\": {\n    \"csharp-lsp@claude-plugins-official\": true,\n    \"typescript-lsp@claude-plugins-official\": true\n  }\n}" },
+      { label: "Terminal · mỗi thành viên cài một lần trên clone", code: "claude plugin install csharp-lsp@claude-plugins-official --scope project\nclaude plugin install typescript-lsp@claude-plugins-official --scope project" },
+      { label: "Prompt · kiểm tra LSP đã hoạt động", code: "Trong src/Api/Shipments/ShipmentMapper.cs, tạm đổi kiểu trả về của MapEta thành int để tạo lỗi type, đọc diagnostics mà language server báo, rồi hoàn tác. Cho biết bạn có nhận được diagnostics hay không." }
+    ],
+    tips: [
+      "Code intelligence chỉ chạy trong phiên local. Cloud session không khởi động language server của plugin nên không có diagnostics.",
+      "Marketplace chính thức có cả plugin của đối tác và tác giả khác chứ không riêng Anthropic. Claude Marketplace trên web hiện số lượt cài và đánh dấu plugin Anthropic verified, đáng xem trước khi tin một plugin.",
+      "Hướng dẫn cũ bảo chạy /plugin marketplace add anthropics/claude-code đã lỗi thời vì marketplace claude-code-plugins đã bị deprecated. Cài thẳng từ claude-plugins-official.",
+      "Plugin được bật qua .claude/settings.json mà bạn muốn tắt riêng cho mình: gỡ trong /plugin sẽ ghi override vào .claude/settings.local.json, không đụng tới file chung của team."
+    ],
+    sources: [
+      { label: "Anthropic · Code intelligence plugins", url: "https://code.claude.com/docs/en/plugins/code-intelligence" },
+      { label: "Anthropic · Install and manage plugins", url: "https://code.claude.com/docs/en/plugins/install" },
+      { label: "Anthropic · Anthropic's marketplaces", url: "https://code.claude.com/docs/en/plugins/anthropic-marketplaces" },
+      { label: "Anthropic · csharp-lsp README", url: "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/csharp-lsp" }
     ]
   },
   {
