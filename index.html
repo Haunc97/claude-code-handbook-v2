@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Sổ tay thực hành Claude Code bằng tiếng Việt. Tra cứu workflows, prompts và những bài học thực tế dành cho Software Engineers.">
+  <title>Claude Code Handbook · Sổ tay thực hành</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/terminal.webp" as="image">
+  <link rel="stylesheet" href="assets/scrollcraft.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/scrollcraft.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#thu-vien">Đến thư viện bài học</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#" aria-label="Claude Handbook, trang chủ"><img src="assets/mark.svg" width="30" height="30" alt="">Claude Handbook</a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="#thu-vien" class="nav-item current" data-view="all">Thư viện</a>
+        <a href="#da-luu" class="nav-item" data-view="saved">Đã lưu<span id="saved-count"></span></a>
+        <a href="#nguon" class="nav-item" data-view="sources">Nguồn tham khảo</a>
+      </nav>
+      <button class="quick-trigger" type="button" data-search aria-label="Tìm nhanh bài học"><i data-icon="search"></i><span>Tìm nhanh</span><kbd id="shortcut">Ctrl K</kbd></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title" data-sc-act="flow">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="edition"><i data-icon="terminal"></i>SỔ TAY THỰC HÀNH</div>
+          <h1 id="hero-title">Claude Code<br><em>Handbook</em><span class="title-dot">.</span></h1>
+          <p>Mẹo, workflows và bài học thực tế giúp bạn làm việc hiệu quả hơn với Claude Code mỗi ngày.</p>
+          <div class="hero-actions"><a class="button primary" href="#thu-vien"><i data-icon="book"></i>Khám phá thư viện</a><button class="start-btn" id="start-reading" type="button">Đọc bài đầu tiên<i data-icon="chevronRight"></i></button></div>
+        </div>
+        <div class="hero-art">
+          <div class="dot-mat" aria-hidden="true" data-sc-parallax="-.40"></div>
+          <div class="art-draft" aria-hidden="true"><span class="orbit o1"></span><span class="orbit o2"></span><b class="cross x1"></b><b class="cross x2"></b><b class="cross x3"></b><b class="cross x4"></b></div>
+          <div class="terminal-plane" data-sc-parallax=".30"><img src="assets/terminal.webp" class="terminal-image" width="840" height="640" fetchpriority="high" alt="Máy tính CRT màu ngà với mascot Claude Code màu cam trên màn hình"></div>
+          <div class="command-plane" data-sc-parallax="-.18"><div class="command-strip">
+            <span class="prompt-sign" aria-hidden="true">❯</span>
+            <button type="button" id="hero-command" title="Mở bài giải thích lệnh"><code>claude --continue</code></button>
+            <button type="button" id="hero-copy" class="icon-btn" aria-label="Sao chép lệnh"><i data-icon="copy"></i></button>
+            <button type="button" id="hero-next" class="icon-btn" aria-label="Xem lệnh tiếp theo"><i data-icon="cycle"></i></button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+    <section class="library wrap" id="thu-vien" aria-labelledby="library-heading">
+      <div class="section-head">
+        <div class="title-line"><h2 id="library-heading">Thư viện bài học</h2><span class="total" id="total">37 bài</span></div>
+        <label class="search-box"><i data-icon="search"></i><input id="filter-search" type="search" placeholder="Tìm kiếm bài học..." aria-label="Tìm kiếm trong danh sách bài học"></label>
+      </div>
+      <div class="library-tools">
+        <div class="filters" id="filters" role="group" aria-label="Lọc theo chủ đề"></div>
+        <label class="level-filter"><i data-icon="levels"></i><select id="filter-level" aria-label="Lọc theo cấp độ"><option value="">Mọi cấp độ</option><option>Cơ bản</option><option>Trung cấp</option><option>Nâng cao</option></select><i data-icon="down"></i></label>
+      </div>
+      <div class="lesson-grid" id="lesson-grid"></div>
+      <div class="list-tail" id="list-tail"></div>
+      <noscript>Vui lòng bật JavaScript để tìm kiếm và đọc các bài học trong sổ tay.</noscript>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><a class="brand" href="#"><img src="assets/mark.svg" alt="" width="22" height="22">Claude Handbook</a><a href="#nguon">Nguồn tham khảo</a></div></footer>
+  <dialog id="reader" class="reader modal" aria-labelledby="reader-title"><div id="reader-content"></div></dialog>
+  <dialog id="sources" class="sources modal" aria-labelledby="sources-title">
+    <div class="modal-heading"><h2 id="sources-title">Nguồn tham khảo</h2><button class="icon-btn close-dialog" type="button" aria-label="Đóng"><i data-icon="x"></i></button></div>
+    <div class="sources-body" id="sources-body"></div>
+  </dialog>
+  <dialog id="quick-search" class="palette modal" aria-labelledby="quick-title">
+    <h2 id="quick-title" class="sr-only">Tìm nhanh bài học</h2>
+    <div class="palette-search"><i data-icon="search"></i><input type="search" placeholder="Tìm theo bài học, lệnh hoặc prompt..." id="palette-input" aria-label="Tìm nhanh bài học"><button class="icon-btn close-dialog" type="button" aria-label="Đóng tìm nhanh"><i data-icon="x"></i></button></div>
+    <div id="palette-results" class="palette-results"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> chọn bài</span><span><kbd>Enter</kbd> mở bài</span><span><kbd>Esc</kbd> đóng</span></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" role="status" id="result-status" aria-live="polite"></div>
+</body>
+</html>
